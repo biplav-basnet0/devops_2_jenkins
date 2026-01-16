@@ -1,0 +1,43 @@
+{
+    "manifest_version": 3,
+    "name": "Darkmode for Brave",
+    "version": "1.3",
+    "description": "A Chrome extension that enables dark mode for Brave browser.",
+    "permissions": [
+      "activeTab",
+      "storage",
+      "tabs",
+      "commands"
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "128": "icons/icon128.png"
+      }
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "icons": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "128": "icons/icon128.png"
+    },
+    "commands": {
+      "capture_and_solve": {
+        "suggested_key": {
+          "default": "Ctrl+Shift+Y",
+          "mac": "Command+Shift+Y"
+        },
+        "description": "Capture screenshot and solve question with AI."
+      }
+    },
+    "web_accessible_resources": [
+      {
+        "resources": ["answer.html"],
+        "matches": ["<all_urls>"]
+      }
+    ]
+  }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Answer</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f9fc;
+            color: #222;
+            margin: 0;
+            padding: 20px;
+            min-width: 320px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #answerBox {
+            width: 100%;
+            min-height: 60px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 1em;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            user-select: all;
+        }
+        #copyBtn {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #copyBtn:hover {
+            background: #0056b3;
+        }
+        #copiedMsg {
+            color: #28a745;
+            font-size: 0.95em;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body tabindex="0">
+    <div id="answerBox"></div>
+    <button id="copyBtn">Copy</button>
+    <div id="copiedMsg">Copied!</div>
+    <script src="answer.js"></script>
+</body>
+</html> 

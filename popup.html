@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Solver</title>
+    <style>
+        /* Base styles for the popup */
+        body {
+            font-family: 'Inter', sans-serif;
+            width: 350px;
+            padding: 15px;
+            background-color: #f7f9fc;
+            color: #333;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+
+        /* Ghost Mode styles */
+        body.ghost-mode {
+            opacity: 0.15;
+            background-color: transparent;
+            box-shadow: none;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+        body.ghost-mode *:not(#ghostModeToggle):not(label):not(#customPromptInput):not(#customPromptLabel) {
+            opacity: 0.2 !important;
+        }
+        body.ghost-mode #responseContainer {
+            opacity: 0.3 !important;
+        }
+
+        /* Common elements styling */
+        h1 {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        textarea {
+            width: calc(100% - 20px);
+            height: 80px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.9em;
+            resize: vertical;
+            box-sizing: border-box;
+            transition: opacity 0.2s ease-in-out;
+        }
+        #customPromptInput {
+            height: 60px; /* Slightly smaller for custom prompt */
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 10px;
+            transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease-in-out;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:active {
+            background-color: #3e8e41;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transform: translateY(1px);
+        }
+        #screenshotBtn { background-color: #007bff; }
+        #screenshotBtn:hover { background-color: #0056b3; }
+        #clearBtn { background-color: #6c757d; }
+        #clearBtn:hover { background-color: #5a6268; }
+
+        #responseContainer {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            min-height: 50px;
+            max-height: 250px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9em;
+            color: #555;
+            transition: opacity 0.2s ease-in-out;
+        }
+        #loadingIndicator {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #666;
+            transition: opacity 0.2s ease-in-out;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .error-message {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 0.85em;
+            text-align: center;
+            transition: opacity 0.2s ease-in-out;
+        }
+        body.ghost-mode .error-message {
+            opacity: 0.2 !important;
+        }
+        .settings-group {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+            font-size: 0.85em;
+            transition: opacity 0.2s ease-in-out;
+        }
+        .settings-group label {
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        body.ghost-mode h1 {
+            opacity: 0.3 !important;
+        }
+        .prompt-setting {
+            margin-bottom: 10px;
+        }
+        .prompt-setting label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Question Solver</h1>
+
+    <div class="settings-group">
+        <input type="checkbox" id="ghostModeToggle">
+        <label for="ghostModeToggle">Ghost Mode</label>
+    </div>
+
+    <div class="prompt-setting">
+        <label for="customPromptInput" id="customPromptLabel">Custom AI Context/Prompt (Optional):</label>
+        <textarea id="customPromptInput" placeholder="e.g., 'You are a physics tutor. Explain concepts clearly.' or 'Answer as a history expert focusing on ancient Rome.'"></textarea>
+    </div>
+
+    <textarea id="questionInput" placeholder="Enter your question here..."></textarea>
+    <div class="button-group">
+        <button id="solveTextBtn">Solve Text Question</button>
+        <button id="screenshotBtn">Solve from Screenshot</button>
+        <button id="clearBtn">Clear</button>
+    </div>
+
+    <div id="loadingIndicator">Loading...</div>
+    <div id="responseContainer"></div>
+    <div id="errorMessage" class="error-message"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
